@@ -7,6 +7,7 @@ require (
 	github.com/AdguardTeam/golibs v0.35.13
 	github.com/ameshkov/dnsstamps v1.0.3
 	github.com/miekg/dns v1.1.72
+	golang.org/x/net v0.55.0
 )
 
 require (
@@ -16,7 +17,6 @@ require (
 	golang.org/x/crypto v0.52.0 // indirect
 	golang.org/x/exp v0.0.0-20260529124908-c761662dc8c9 // indirect
 	golang.org/x/mod v0.36.0 // indirect
-	golang.org/x/net v0.55.0 // indirect
 	golang.org/x/sync v0.20.0 // indirect
 	golang.org/x/sys v0.45.0 // indirect
 	golang.org/x/text v0.37.0 // indirect
