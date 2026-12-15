@@ -19,6 +19,7 @@ import (
 	"github.com/AdguardTeam/golibs/netutil/sysresolv"
 	"github.com/ameshkov/dnsstamps"
 	"github.com/miekg/dns"
+	"golang.org/x/net/idna"
 )
 
 type jsonMsg struct {
@@ -249,11 +250,26 @@ func getQuestion() (q dns.Question) {
 		rrType = dns.TypePTR
 	}
 
+	domain, err := toASCII(domain)
+	if err != nil {
+		log.Fatalf("Cannot convert domain name to ASCII: %s", err)
+	}
+
 	q.Name = dns.Fqdn(domain)
 	q.Qtype = rrType
 	q.Qclass = qClass
 
 	return q
+}
+
+func toASCII(domain string) (string, error) {
+	for i := 0; i < len(domain); i++ {
+		if domain[i] >= 0x80 {
+			return idna.Lookup.ToASCII(domain)
+		}
+	}
+
+	return domain, nil
 }
 
 func ipToPtr(ip net.IP) (ptr string) {
